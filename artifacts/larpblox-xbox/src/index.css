@@ -1498,3 +1498,21 @@ html, body {
   .home-dashboard .xbox-home-game-grid,
   .home-dashboard .xbox-home-featured-grid { gap:clamp(5px,.5vw,7px) !important; }
 }
+
+
+/* Match Home tile sizing more closely to the larger Games-page cards. */
+@media (min-width:851px) {
+  .home-dashboard .xbox-home-reference {
+    grid-template-columns:minmax(115px,.62fr) minmax(250px,1.45fr) minmax(250px,1.45fr) minmax(250px,1.5fr) !important;
+    gap:clamp(9px,1vw,15px) !important;
+  }
+  .home-dashboard .xbox-home-game-grid,
+  .home-dashboard .xbox-home-featured-grid {
+    gap:clamp(6px,.68vw,9px) !important;
+  }
+  .home-dashboard .xbox-home-game-tile,
+  .home-dashboard .xbox-home-game-tile.primary,
+  .home-dashboard .xbox-home-featured-grid .xbox-featured-tile {
+    aspect-ratio:1 / 1 !important;
+  }
+}

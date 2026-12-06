@@ -1540,3 +1540,8 @@ html, body {
     grid-template-columns:minmax(145px,.82fr) minmax(250px,1fr) minmax(250px,1fr) minmax(250px,1fr) !important;
   }
 }
+
+
+/* Align the Featured tile grid with the Favorites and Recently Played grids. */
+.home-dashboard .xbox-featured-panel { padding-top:0 !important; }
+.home-dashboard .xbox-featured-heading { margin:0 0 .22vw !important; }

@@ -988,3 +988,96 @@ html, body {
  .friends-titlebar{align-items:start;gap:12px;flex-direction:column}
  .friend-inspect-main{margin:18px 0}
 }
+
+
+/* Reference alignment: original Roblox Xbox One client layout */
+@media (min-width: 981px) {
+  .home-layout.classic-home {
+    grid-template-columns: minmax(175px, 20%) minmax(235px, 27%) minmax(390px, 1fr);
+    gap: clamp(15px, 1.7vw, 24px);
+  }
+  .home-profile {
+    min-height: 0;
+    padding: 10px 12px 14px;
+    background: linear-gradient(155deg, rgba(26, 66, 87, .5), rgba(5, 25, 39, .24));
+    border-left: 0;
+  }
+  .avatar-feature {
+    height: clamp(155px, 18vw, 225px);
+    border: 0;
+    background: radial-gradient(ellipse at 50% 65%, rgba(65,130,160,.42), rgba(6,25,39,.35) 70%);
+  }
+  .home-recent { padding-top: 10px; }
+  .home-recent-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(112px, 1fr));
+  }
+  .home-recent-grid .recent-main-tile {
+    grid-row: auto;
+    min-height: 0;
+    height: auto;
+  }
+  .home-recent-grid .recent-small-tile { min-height: 0; }
+  .home-featured-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: clamp(115px, 13vw, 164px);
+  }
+  .home-featured-secondary { display: none; }
+}
+.home-profile .friend-activity-empty {
+  border-left: 2px solid rgba(72, 166, 208, .48);
+  background: rgba(3, 18, 30, .28);
+}
+.detail-columns {
+  grid-template-columns: minmax(185px, 25%) minmax(280px, 1.2fr) minmax(190px, .9fr);
+  grid-template-areas: "cover rating related" "cover more related";
+  gap: 20px clamp(18px, 2vw, 28px);
+}
+.detail-rating {
+  padding: 0 0 14px;
+  border-bottom: 1px solid rgba(151, 194, 214, .2);
+}
+.detail-related h2,
+.detail-rating h2,
+.detail-more h2 {
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: 12px;
+}
+.detail-cover {
+  box-shadow: 0 0 0 1px rgba(135, 194, 220, .12), 0 12px 28px rgba(0,0,0,.28);
+}
+.related-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.related-grid button {
+  aspect-ratio: 1.35;
+  border-color: rgba(160,204,224,.3);
+}
+.friends-titlebar {
+  margin-bottom: 18px;
+}
+.friends-console-layout {
+  grid-template-columns: minmax(280px, 42%) minmax(300px, 1fr);
+  max-width: 1120px;
+  gap: clamp(16px, 2vw, 26px);
+}
+.friend-console-row {
+  min-height: 68px;
+  background: rgba(5, 27, 42, .36);
+}
+.friend-console-avatar {
+  border-radius: 2px;
+}
+.friend-inspect-panel {
+  background: linear-gradient(145deg, rgba(17, 53, 73, .62), rgba(5, 24, 38, .62));
+  border-color: rgba(142,192,215,.2);
+}
+@media (max-width: 980px) {
+  .home-featured-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .home-featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-featured-secondary { display: grid; }
+}

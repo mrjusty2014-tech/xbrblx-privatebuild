@@ -362,17 +362,42 @@ function Home() {
               <div className="section-eyebrow friend-activity-title">Friend Activity</div>
               <div className="friend-activity-empty">Your friends are not online.</div>
             </aside>
+            <section className="home-column xbox-home-games-column">
+              <div className="xbox-column-heading">Favorites</div>
+              <div className="xbox-home-game-grid xbox-home-favorites" data-testid="grid-home-favorites">
+                {gamesById(favorites).slice(0, 4).map((game, index) => <button type="button" className={`xbox-home-game-tile ${index === 0 ? 'primary' : ''}`} key={game.id} onClick={() => openGame(game)} aria-label={`Open favorite ${game.title}`}>
+                  <img src={game.cover ?? classicGameGroups[0].games[index % classicGameGroups[0].games.length].image} alt="" />
+                  <span>{game.title}</span>
+                </button>)}
+              </div>
+              <button type="button" className="xbox-column-more" onClick={() => navigateToTab('Games')} aria-label="Browse games">···</button>
+            </section>
+            <section className="home-column xbox-home-games-column">
+              <div className="xbox-column-heading">Recently Played</div>
+              <div className="xbox-home-game-grid xbox-home-recent" data-testid="grid-home-recent">
+                {gamesById(recentGameIds).slice(0, 4).map((game, index) => <button type="button" className={`xbox-home-game-tile ${index === 0 ? 'primary' : ''}`} key={game.id} onClick={() => openGame(game)} aria-label={`Open recently played ${game.title}`}>
+                  <img src={game.cover ?? classicGameGroups[0].games[index % classicGameGroups[0].games.length].image} alt="" />
+                  <span>{game.title}</span>
+                </button>)}
+              </div>
+              <button type="button" className="xbox-column-more" onClick={() => navigateToTab('Games')} aria-label="Browse games">···</button>
+            </section>
             <section className="home-featured xbox-featured-panel">
               <div className="xbox-featured-heading">
                 <div className="section-eyebrow">Featured</div>
                 <button type="button" className="xbox-featured-more" onClick={() => setFeaturedBrowseOpen(true)} aria-label="Browse featured games" data-testid="button-browse-featured">···</button>
               </div>
               <div className="home-featured-grid xbox-home-featured-grid" data-testid="grid-featured-home">
-                {games.slice(0, 6).map((game, index) => <button type="button" className="featured-tile xbox-featured-tile" key={game.id} onClick={() => openGame(game)} aria-label={`View ${game.title}`} data-testid={`home-featured-${index}`}>
-                  <img src={game.cover ?? classicGameGroups[1].games[index % classicGameGroups[1].games.length].image} alt={game.title} />
+                {classicGameGroups[1].games.slice(0, 3).map((game, index) => <button type="button" className="featured-tile xbox-featured-tile" key={`featured-${index}`} onClick={() => openGame(games.find(item => item.id === game.gameId) ?? games[0])} aria-label={`View ${game.title}`} data-testid={`home-featured-${index}`}>
+                  <img src={game.image} alt={game.title} />
+                  <span>{game.title}</span>
+                </button>)}
+                {classicGameGroups[1].games.slice(1, 3).map((game, index) => <button type="button" className="featured-tile xbox-featured-tile xbox-featured-small" key={`featured-small-${index}`} onClick={() => openGame(games.find(item => item.id === game.gameId) ?? games[0])} aria-label={`View ${game.title}`}>
+                  <img src={game.image} alt={game.title} />
                   <span>{game.title}</span>
                 </button>)}
               </div>
+              <button type="button" className="xbox-column-more" onClick={() => setFeaturedBrowseOpen(true)} aria-label="Browse featured games">···</button>
             </section>
           </section>)}
 

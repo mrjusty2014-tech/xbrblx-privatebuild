@@ -134,6 +134,7 @@ function Home() {
   });
   const [sentRequests, setSentRequests] = useState<string[]>([]);
   const [selectedFriendName, setSelectedFriendName] = useState(friends[0].name);
+  const [featuredBrowseOpen, setFeaturedBrowseOpen] = useState(false);
   const selectedFriend = friends.find(friend => friend.name === selectedFriendName) ?? friends[0];
   const [notice, setNotice] = useState('');
   const avatarCollection = [
@@ -196,6 +197,7 @@ function Home() {
   };
   const navigateToTab = (nextTab: string) => {
     setTab(nextTab);
+    setFeaturedBrowseOpen(false);
     setLocation(tabPaths[nextTab] ?? '/');
   };
 
@@ -342,36 +344,37 @@ function Home() {
             </div>
           </section>}
 
-          {tab === 'Home' && !selected && <section className="home-layout classic-home home-xbox-shelves" data-testid="section-home-dashboard">
-            <div className="home-shelf home-trending-shelf">
-              <div className="section-eyebrow">Trending</div>
-              <div className="home-shelf-grid" data-testid="grid-trending">
-                {classicGameGroups[0].games.map((item, index) => {
-                  const target = games.find(game => game.id === item.gameId) ?? games[0];
-                  return <button key={`trend-${index}`} className="home-shelf-tile" onClick={() => openGame(target)} aria-label={`View ${item.title}`} data-testid={`home-trending-${index}`}><img src={item.image} alt={item.title}/></button>;
-                })}
-              </div>
-              <button className="home-shelf-more" onClick={() => navigateToTab('Games')} aria-label="Browse trending games">···</button>
+          {tab === 'Home' && !selected && (featuredBrowseOpen ? <section className="featured-browse-page" data-testid="section-featured-browse">
+            <div className="featured-browse-heading">
+              <button type="button" className="featured-back-button" onClick={() => setFeaturedBrowseOpen(false)}><ArrowLeft size={20}/> HOME</button>
+              <div><h1>Featured Games</h1><p>GAMES SELECTED FOR THE ROBLOX COMMUNITY</p></div>
             </div>
-            <div className="home-shelf home-recent-shelf">
-              <div className="section-eyebrow">Recently Played</div>
-              <div className="home-shelf-grid" data-testid="grid-recently-played">
-                {gamesById(recentGameIds).map((game, index) => <button key={game.id} className="home-shelf-tile" onClick={() => openGame(game)} aria-label={`View ${game.title}`} data-testid={`home-recent-${index}`}><img src={game.cover ?? classicGameGroups[1].games[index % classicGameGroups[1].games.length].image} alt={game.title}/></button>)}
-                {classicGameGroups[1].games.slice(0,1).map((item,index) => {
-                  const target = games.find(game => game.id === item.gameId) ?? games[0];
-                  return <button key={`recent-extra-${index}`} className="home-shelf-tile" onClick={() => openGame(target)} aria-label={`View ${item.title}`}><img src={item.image} alt={item.title}/></button>;
-                })}
-              </div>
-              <button className="home-shelf-more" onClick={() => navigateToTab('Games')} aria-label="Browse recently played games">···</button>
+            <div className="featured-browse-grid" data-testid="grid-featured-browse">
+              {games.map((game, index) => <button type="button" className="featured-browse-tile" key={game.id} onClick={() => openGame(game)} aria-label={`View ${game.title}`} data-testid={`featured-browse-${game.id}`}>
+                <img src={game.cover ?? classicGameGroups[1].games[index % classicGameGroups[1].games.length].image} alt="" />
+                <span>{game.title}</span>
+              </button>)}
             </div>
-            <div className="home-shelf home-favorites-shelf">
-              <div className="section-eyebrow">My Games</div>
-              <div className="home-shelf-grid" data-testid="grid-my-games">
-                {gamesById([...favorites, ...ownedGameIds]).filter((game, index, list) => list.findIndex(item => item.id === game.id) === index).slice(0,4).map((game,index) => <button key={game.id} className="home-shelf-tile" onClick={() => openGame(game)} aria-label={`View ${game.title}`} data-testid={`home-owned-${index}`}><img src={game.cover ?? classicGameGroups[2].games[index % classicGameGroups[2].games.length].image} alt={game.title}/></button>)}
+          </section> : <section className="home-layout classic-home xbox-home-reference" data-testid="section-home-dashboard">
+            <aside className="home-profile xbox-home-profile">
+              <div className="section-eyebrow">BloxxxyCoola518</div>
+              <div className="avatar-feature"><img src={avatarRender} alt="Your Roblox avatar" /></div>
+              <div className="section-eyebrow friend-activity-title">Friend Activity</div>
+              <div className="friend-activity-empty">Your friends are not online.</div>
+            </aside>
+            <section className="home-featured xbox-featured-panel">
+              <div className="xbox-featured-heading">
+                <div className="section-eyebrow">Featured</div>
+                <button type="button" className="xbox-featured-more" onClick={() => setFeaturedBrowseOpen(true)} aria-label="Browse featured games" data-testid="button-browse-featured">···</button>
               </div>
-              <button className="home-shelf-more" onClick={() => navigateToTab('Games')} aria-label="Browse my games">···</button>
-            </div>
-          </section>}
+              <div className="home-featured-grid xbox-home-featured-grid" data-testid="grid-featured-home">
+                {games.slice(0, 6).map((game, index) => <button type="button" className="featured-tile xbox-featured-tile" key={game.id} onClick={() => openGame(game)} aria-label={`View ${game.title}`} data-testid={`home-featured-${index}`}>
+                  <img src={game.cover ?? classicGameGroups[1].games[index % classicGameGroups[1].games.length].image} alt={game.title} />
+                  <span>{game.title}</span>
+                </button>)}
+              </div>
+            </section>
+          </section>)}
 
           {tab === 'Games' && !selected && <section className="classic-games-page" data-testid="section-games">
             <div className="classic-game-columns" data-testid="grid-classic-games">

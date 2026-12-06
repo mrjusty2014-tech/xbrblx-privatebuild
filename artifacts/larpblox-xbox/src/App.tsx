@@ -133,6 +133,8 @@ function Home() {
     }
   });
   const [sentRequests, setSentRequests] = useState<string[]>([]);
+  const [selectedFriendName, setSelectedFriendName] = useState(friends[0].name);
+  const selectedFriend = friends.find(friend => friend.name === selectedFriendName) ?? friends[0];
   const [notice, setNotice] = useState('');
   const avatarCollection = [
     { id: 'casey', name: 'Casey', image: 'avatar-collection-casey.png' },
@@ -430,9 +432,32 @@ function Home() {
             </button>
           </section>}
 
-          {tab === 'Friends' && !selected && <section className="content-page" data-testid="section-friends">
-            <div className="page-heading"><div><h1>Friends</h1><p>Familiar names in the lobby. All presence is demo data.</p></div><span className="section-eyebrow">3 online</span></div>
-            <div className="panel-grid">{friends.map(friend => <div className="panel friend-panel" key={friend.name} data-testid={`card-friend-${friend.name}`}><div className="friend-row"><span className="friend-avatar" style={{ width: 44, height: 44, background: friend.color }}>{friend.initials}</span><span className="friend-name">{friend.name}</span><span className="online">{friend.status}</span></div><p>Last seen in the Larpblox lobby. Send a local demo request to reconnect.</p><button className="mini-button" onClick={() => setSentRequests(current => current.includes(friend.name) ? current : [...current, friend.name])} data-testid={`button-add-friend-${friend.name}`}>{sentRequests.includes(friend.name) ? 'Request sent' : 'Send friend request'}</button></div>)}</div>
+          {tab === 'Friends' && !selected && <section className="friends-page" data-testid="section-friends">
+            <div className="friends-titlebar">
+              <div><h1>Friends</h1><p>YOUR FRIENDS ON LARPBLOX</p></div>
+              <div className="friends-online-count"><i />{friends.length} ONLINE</div>
+            </div>
+            <div className="friends-console-layout">
+              <div className="friends-roster" role="list" aria-label="Friends list">
+                {friends.map(friend => <button type="button" role="listitem" className={`friend-console-row ${selectedFriendName === friend.name ? 'selected' : ''}`} key={friend.name} onClick={() => setSelectedFriendName(friend.name)} data-testid={`card-friend-${friend.name}`}>
+                  <span className="friend-console-avatar" style={{ background: friend.color }}>{friend.initials}</span>
+                  <span className="friend-console-copy"><b>{friend.name}</b><small>{friend.status}</small></span>
+                  <span className="friend-presence-dot" />
+                  <span className="friend-row-chevron">›</span>
+                </button>)}
+              </div>
+              <section className="friend-inspect-panel" aria-label={`Details for ${selectedFriend.name}`}>
+                <div className="friend-inspect-topline">GAMER CARD</div>
+                <div className="friend-inspect-main">
+                  <div className="friend-inspect-avatar" style={{ background: selectedFriend.color }}>{selectedFriend.initials}</div>
+                  <div className="friend-inspect-copy"><h2>{selectedFriend.name}</h2><span><i />{selectedFriend.status.toUpperCase()}</span></div>
+                </div>
+                <div className="friend-inspect-divider" />
+                <div className="friend-inspect-section"><small>PLAYER STATUS</small><p>{selectedFriend.status === 'In a game' ? 'Playing a game in the Larpblox community.' : selectedFriend.status === 'In the lobby' ? 'Hanging out in the Larpblox lobby.' : 'Online and available.'}</p></div>
+                <div className="friend-inspect-section"><small>FRIENDSHIP</small><p>Connected to your friends list.</p></div>
+                <button className="friend-request-button" onClick={() => setSentRequests(current => current.includes(selectedFriend.name) ? current : [...current, selectedFriend.name])} data-testid={`button-add-friend-${selectedFriend.name}`}>{sentRequests.includes(selectedFriend.name) ? 'REQUEST SENT' : 'SEND FRIEND REQUEST'}</button>
+              </section>
+            </div>
           </section>}
 
           {tab === 'Robux' && !selected && <section className="classic-robux-page" data-testid="section-robux">

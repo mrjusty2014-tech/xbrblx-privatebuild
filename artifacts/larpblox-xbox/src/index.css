@@ -1393,3 +1393,10 @@ html, body {
 .home-dashboard .xbox-home-reference { width:100%; grid-template-columns:minmax(180px,1.12fr) minmax(135px,.88fr) minmax(135px,.88fr) minmax(180px,1fr) !important; gap:clamp(10px,1.35vw,20px) !important; }
 @media (max-width:850px) { .home-dashboard .xbox-home-reference { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:20px !important; } }
 @media (max-width:560px) { .home-dashboard .xbox-home-reference { grid-template-columns:1fr 1fr !important; } }
+
+/* Give the avatar a little less visual weight and preserve the compact game shelves. */
+.home-dashboard .xbox-home-reference { grid-template-columns:minmax(150px,.88fr) minmax(155px,1fr) minmax(155px,1fr) minmax(175px,1.05fr) !important; }
+.home-dashboard .xbox-home-profile .avatar-feature { height:clamp(155px,17vw,205px); }
+.home-dashboard .xbox-home-profile .avatar-feature img { width:82%; height:100%; max-height:205px; object-fit:contain; }
+.home-dashboard .xbox-home-game-grid, .home-dashboard .xbox-home-featured-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.home-dashboard .xbox-home-game-tile.primary, .home-dashboard .xbox-home-featured-grid .xbox-featured-tile:first-child { grid-column:1 / -1; }

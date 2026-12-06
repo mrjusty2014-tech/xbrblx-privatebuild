@@ -883,3 +883,108 @@ html, body {
   }
   .avatar-card-row { gap: 8px; }
 }
+
+
+/* 2015 Xbox dashboard pass: Home, game information and Friends. */
+.home-layout.classic-home{display:grid;grid-template-columns:minmax(190px,22%) minmax(250px,30%) minmax(360px,1fr);align-items:start;gap:clamp(18px,2.1vw,30px);width:100%;min-height:min(610px,calc(100dvh - 190px));margin:0}
+.home-profile,.home-recent,.home-featured{min-width:0}
+.home-profile{min-height:470px;padding:15px 16px 18px;background:linear-gradient(155deg,rgba(35,83,104,.72),rgba(9,35,51,.54));border-left:3px solid rgba(91,177,214,.72)}
+.home-profile>.section-eyebrow:first-child{color:#e8f3f7;font-size:clamp(13px,1.05vw,15px);text-transform:none;letter-spacing:0;margin-bottom:14px}
+.avatar-feature{display:grid;place-items:center;width:100%;height:clamp(190px,23vw,285px);padding:0;border:1px solid rgba(160,207,225,.24);background:radial-gradient(ellipse at 50% 65%,rgba(65,130,160,.55),rgba(6,25,39,.9) 70%);overflow:hidden}
+.avatar-feature img{width:100%;height:100%;object-fit:contain}
+.friend-activity-title{margin-top:22px;color:#dbeaf0}
+.friend-activity-empty{padding:13px 10px;color:#9eb7c4;background:rgba(3,18,30,.44);font-size:12px}
+.home-recent,.home-featured{padding-top:15px}
+.home-recent>.section-eyebrow,.home-featured>.section-eyebrow{color:#eef5f7;font:500 clamp(13px,1.05vw,15px)/1.2 'Manrope',sans-serif;letter-spacing:0;margin-bottom:12px}
+.home-recent-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(90px,.85fr);grid-template-rows:repeat(2,minmax(115px,1fr));gap:8px}
+.home-recent-grid .recent-main-tile{grid-row:1/span 2;width:100%;height:100%;min-height:238px}
+.home-recent-grid .recent-small-tile{width:100%;height:100%;min-height:115px}
+.home-featured-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(130px,15vw,185px);gap:8px}
+.featured-tile{display:block;min-width:0;min-height:0;overflow:hidden;border:1px solid rgba(183,213,226,.24);padding:0;background:#16364a}
+.featured-tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .18s ease}
+.featured-tile:hover img{transform:scale(1.035)}
+.home-featured-secondary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.home-featured-secondary .featured-tile{height:clamp(72px,8vw,105px)}
+
+.game-details-screen{position:relative;width:100%;min-height:calc(100dvh - 150px);padding:0 0 86px;color:#edf5f8}
+.detail-back-row{margin:0 0 16px}
+.detail-back{display:inline-flex;align-items:center;gap:9px;border:0;padding:5px 0;color:#9bc7dc;background:transparent;font:500 12px 'Manrope',sans-serif;text-transform:uppercase}
+.detail-back:hover{color:#fff}
+.detail-heading{margin:0 0 24px;color:#f4f7f8;font:400 clamp(30px,4vw,54px)/1.05 'Manrope',sans-serif;letter-spacing:-.035em}
+.detail-columns{display:grid;grid-template-columns:minmax(190px,25%) minmax(250px,1.25fr) minmax(190px,.9fr);grid-template-areas:"cover rating related" "cover more related";align-items:start;gap:20px 26px}
+.detail-cover-wrap{grid-area:cover}
+.detail-cover{width:100%;aspect-ratio:1;overflow:hidden;border:1px solid rgba(168,211,229,.35);background:#183d53;box-shadow:0 14px 32px rgba(0,0,0,.3)}
+.detail-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.detail-rating{grid-area:rating;min-width:0}.detail-related{grid-area:related;min-width:0}.detail-more{grid-area:more;min-width:0}
+.detail-columns h2{margin:0 0 14px;color:#dcebf1;font:500 16px 'Manrope',sans-serif}
+.rating-meter{display:flex;align-items:center;gap:10px;margin:12px 0 7px}
+.rating-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:50%}
+.rating-icon.like{color:#b9e9f7;background:#176b8b}.rating-icon.dislike{color:#c7d4db;background:#445765}
+.rating-bars{display:flex;flex:1;height:12px;overflow:hidden;gap:2px}.rating-bars i{flex:1;background:#53b9d4}.rating-bars i:last-child{background:#49687a}
+.rating-counts{display:flex;align-items:center;gap:7px;color:#9fb8c5;font-size:11px}.rating-counts b{color:#e8f1f4;margin-left:6px}.rating-counts strong{font-weight:400}
+.detail-rating p{color:#c0d0d8;font-size:13px;line-height:1.75}.detail-rating .detail-url{color:#6f9bb0;font-size:10px;overflow-wrap:anywhere}
+.related-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.related-grid button{display:block;aspect-ratio:1.2;overflow:hidden;border:1px solid rgba(160,204,224,.22);padding:0;background:#183b4f}
+.related-grid img{display:block;width:100%;height:100%;object-fit:cover}
+.detail-more dl{display:grid;grid-template-columns:minmax(100px,.8fr) 1fr;gap:9px 12px;margin:0;color:#8daebe;font-size:11px}
+.detail-more dt{color:#7898a9}.detail-more dd{margin:0;color:#d2e0e7}
+.detail-more .creator{display:flex;align-items:center;gap:8px}.detail-more .creator img{width:20px;height:20px;object-fit:cover}
+.report-game{display:inline-flex;align-items:center;gap:7px;margin-top:18px;border:1px solid rgba(140,177,197,.35);padding:8px 11px;color:#a8c1cd;background:rgba(8,30,44,.5);font-size:10px}
+.detail-actions{position:absolute;left:0;bottom:8px;display:flex;align-items:center;gap:12px}
+.play-button,.favorited-button{min-width:145px;min-height:44px;border:1px solid #66bce3;padding:0 24px;color:#fff;background:linear-gradient(180deg,#168cc5,#08639b);box-shadow:inset 0 1px rgba(255,255,255,.24),0 4px 15px rgba(0,0,0,.2);font:600 13px 'Manrope',sans-serif;text-transform:uppercase}
+.favorited-button{min-width:120px;border-color:rgba(145,190,210,.38);background:rgba(27,58,75,.82);color:#c5dbe5}
+.detail-notice{margin:14px 0;color:#c8e9f5;font-size:12px}
+
+.friends-page{min-height:calc(100dvh - 150px);color:#e9f3f7}
+.friends-titlebar{display:flex;align-items:end;justify-content:space-between;margin:0 0 24px;padding-bottom:13px;border-bottom:1px solid rgba(151,194,214,.2)}
+.friends-titlebar h1{margin:0;font:400 clamp(32px,4vw,52px)/1 'Manrope',sans-serif;letter-spacing:-.035em}
+.friends-titlebar p{margin:8px 0 0;color:#83a9bd;font-size:10px;letter-spacing:.15em}
+.friends-online-count{display:flex;align-items:center;gap:8px;color:#b7d6e4;font:500 11px 'Manrope',sans-serif}
+.friends-online-count i,.friend-presence-dot,.friend-inspect-copy span i{width:7px;height:7px;border-radius:50%;background:#64d99a;box-shadow:0 0 9px rgba(100,217,154,.65)}
+.friends-console-layout{display:grid;grid-template-columns:minmax(260px,36%) minmax(300px,1fr);gap:clamp(18px,2.2vw,30px);max-width:1050px}
+.friends-roster{display:flex;flex-direction:column;border-top:1px solid rgba(144,190,212,.2)}
+.friend-console-row{display:flex;align-items:center;gap:13px;min-height:76px;width:100%;border:0;border-bottom:1px solid rgba(144,190,212,.18);padding:10px 14px;color:#dcebf1;background:rgba(11,39,57,.4);text-align:left}
+.friend-console-row:hover{background:rgba(39,94,121,.38)}
+.friend-console-row.selected{background:linear-gradient(90deg,rgba(43,125,164,.62),rgba(22,67,91,.48));box-shadow:inset 3px 0 #9adcf3}
+.friend-console-avatar,.friend-inspect-avatar{display:grid;flex:0 0 auto;place-items:center;color:#fff;border:1px solid rgba(207,231,241,.4);box-shadow:inset 0 1px rgba(255,255,255,.22);font:600 13px 'Manrope',sans-serif}
+.friend-console-avatar{width:44px;height:44px}
+.friend-console-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
+.friend-console-copy b{overflow:hidden;color:#eff6f8;font-size:13px;font-weight:600;text-overflow:ellipsis}
+.friend-console-copy small{color:#8fb5c7;font-size:10px}
+.friend-presence-dot{width:8px;height:8px}.friend-row-chevron{color:#a9d3e5;font-size:26px;line-height:1}
+.friend-inspect-panel{min-height:350px;padding:19px 22px 22px;border:1px solid rgba(142,192,215,.25);background:linear-gradient(145deg,rgba(26,73,97,.72),rgba(8,31,47,.76));box-shadow:0 15px 35px rgba(0,0,0,.15)}
+.friend-inspect-topline{color:#82b5cc;font-size:9px;letter-spacing:.18em}
+.friend-inspect-main{display:flex;align-items:center;gap:17px;margin:27px 0 23px}
+.friend-inspect-avatar{width:82px;height:82px;font-size:23px}
+.friend-inspect-copy h2{margin:0 0 10px;color:#f1f7f9;font:500 23px 'Manrope',sans-serif}
+.friend-inspect-copy span{display:flex;align-items:center;gap:8px;color:#a6d3e3;font-size:10px;letter-spacing:.08em}
+.friend-inspect-divider{height:1px;background:rgba(162,201,218,.2)}
+.friend-inspect-section{margin-top:20px}.friend-inspect-section small{color:#76a8c0;font-size:9px;letter-spacing:.16em}
+.friend-inspect-section p{margin:7px 0 0;color:#d0e0e7;font-size:12px;line-height:1.6}
+.friend-request-button{margin-top:24px;min-height:38px;border:1px solid #56a9d1;padding:0 15px;color:#eef8fc;background:linear-gradient(180deg,#187eaf,#105a83);font-size:10px;letter-spacing:.08em}
+.friend-request-button:hover{background:#218fbe}
+@media(max-width:980px){
+ .home-layout.classic-home{grid-template-columns:minmax(170px,.75fr) minmax(220px,1fr)}
+ .home-featured{grid-column:1/-1}
+ .home-featured-grid{grid-auto-rows:clamp(115px,22vw,175px)}
+ .detail-columns{grid-template-columns:minmax(160px,28%) minmax(220px,1fr);grid-template-areas:"cover rating" "related more"}
+}
+@media(max-width:680px){
+ .home-layout.classic-home{grid-template-columns:1fr;gap:16px}
+ .home-profile{min-height:0}.avatar-feature{height:210px}
+ .home-recent-grid{grid-template-rows:repeat(2,112px)}
+ .home-recent-grid .recent-main-tile{min-height:232px}
+ .home-featured{grid-column:auto}
+ .detail-columns{grid-template-columns:1fr 1fr;grid-template-areas:"cover rating" "related related" "more more";gap:18px}
+ .detail-cover{max-width:240px}
+ .detail-actions{position:static;margin-top:24px;flex-wrap:wrap}
+ .game-details-screen{padding-bottom:20px}
+ .friends-console-layout{grid-template-columns:1fr}
+ .friend-inspect-panel{min-height:0}
+}
+@media(max-width:420px){
+ .detail-columns{grid-template-columns:1fr;grid-template-areas:"cover" "rating" "related" "more"}
+ .detail-cover{max-width:100%}
+ .friends-titlebar{align-items:start;gap:12px;flex-direction:column}
+ .friend-inspect-main{margin:18px 0}
+}

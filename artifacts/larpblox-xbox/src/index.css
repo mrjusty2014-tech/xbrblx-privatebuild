@@ -1427,3 +1427,62 @@ html, body {
   width:100%;
   min-height:0;
 }
+
+/* Home shelves use the same compact 2x2 square-card pattern as the Games page. */
+.home-dashboard .xbox-home-games-column,
+.home-dashboard .xbox-featured-panel {
+  min-width:0;
+}
+.home-dashboard .xbox-column-heading,
+.home-dashboard .xbox-featured-heading .section-eyebrow {
+  min-height:1.25vw;
+  margin:0 0 .22vw;
+  color:#f2f4f5;
+  font-size:clamp(10px,.88vw,12px);
+  font-weight:500;
+  line-height:1.2;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+.home-dashboard .xbox-home-game-grid,
+.home-dashboard .xbox-home-featured-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  grid-auto-rows:auto !important;
+  gap:clamp(4px,.42vw,6px) !important;
+  align-items:stretch;
+}
+.home-dashboard .xbox-home-game-tile,
+.home-dashboard .xbox-home-game-tile.primary,
+.home-dashboard .xbox-home-featured-grid .xbox-featured-tile,
+.home-dashboard .xbox-home-featured-grid .xbox-featured-tile:first-child,
+.home-dashboard .xbox-home-featured-grid .xbox-featured-small {
+  grid-column:auto !important;
+  width:100%;
+  min-width:0;
+  min-height:0;
+  height:auto;
+  aspect-ratio:1 / 1 !important;
+}
+.home-dashboard .xbox-home-game-tile img,
+.home-dashboard .xbox-home-featured-grid .xbox-featured-tile img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.home-dashboard .xbox-column-more {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:clamp(42px,5.3vw,62px);
+  height:clamp(19px,2.05vw,27px);
+  margin:.55vw 0 0 auto;
+  border:0;
+  padding:0 0 .25vw .17em;
+  color:#f0f2f4;
+  background:rgba(100,110,121,.84);
+  font:700 clamp(15px,1.45vw,20px)/1 'Manrope',sans-serif;
+  letter-spacing:.17em;
+}
+.home-dashboard .xbox-column-more:hover { background:rgba(129,140,151,.92); }

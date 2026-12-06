@@ -1532,3 +1532,11 @@ html, body {
     width:100%;
   }
 }
+
+
+/* Keep Recently Played tiles aligned to the same width and grid footprint as Favorites. */
+@media (min-width:851px) {
+  .home-dashboard .xbox-home-reference {
+    grid-template-columns:minmax(145px,.82fr) minmax(260px,1.55fr) minmax(260px,1.55fr) minmax(240px,1.4fr) !important;
+  }
+}

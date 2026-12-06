@@ -1163,3 +1163,184 @@ html, body {
   .home-shelf-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .home-shelf-more { margin-left: auto; margin-right: auto; }
 }
+
+
+/* Home page: recreate the classic Xbox Roblox profile + Featured layout. */
+.xbox-home-reference {
+  display: grid !important;
+  grid-template-columns: minmax(190px, 25%) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(26px, 4vw, 58px);
+  width: 100%;
+  min-height: min(610px, calc(100dvh - 190px));
+  margin: 0;
+}
+.xbox-home-profile {
+  min-height: 0;
+  padding: 4px 0 0;
+  background: transparent;
+  border: 0;
+}
+.xbox-home-profile > .section-eyebrow:first-child {
+  margin: 0 0 12px;
+  color: #e8f0f3;
+  font: 500 clamp(14px, 1.15vw, 17px) 'Manrope', sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.xbox-home-profile .avatar-feature {
+  height: clamp(190px, 22vw, 270px);
+  border: 0;
+  background: radial-gradient(ellipse at 50% 68%, rgba(48, 117, 151, .48), rgba(5, 24, 38, .1) 72%);
+}
+.xbox-home-profile .avatar-feature img {
+  object-fit: contain;
+}
+.xbox-home-profile .friend-activity-title {
+  margin: 18px 0 9px;
+  color: #dce9ee;
+  font: 500 13px 'Manrope', sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.xbox-home-profile .friend-activity-empty {
+  padding: 12px 10px;
+  border-left: 2px solid rgba(72, 166, 208, .48);
+  color: #9db5c2;
+  background: rgba(3, 18, 30, .28);
+  font-size: 11px;
+}
+.xbox-featured-panel { min-width: 0; padding-top: 3px; }
+.xbox-featured-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 9px;
+}
+.xbox-featured-heading .section-eyebrow {
+  margin: 0;
+  color: #e8eff2;
+  font: 500 13px 'Manrope', sans-serif;
+  letter-spacing: 0;
+}
+.xbox-featured-more {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 22px;
+  border: 0;
+  color: #e8edf0;
+  background: rgba(115, 132, 143, .55);
+  font: 700 20px/1 Arial, sans-serif;
+  letter-spacing: 2px;
+}
+.xbox-featured-more:hover { background: rgba(153, 177, 190, .72); }
+.xbox-home-featured-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: clamp(125px, 15vw, 185px);
+  gap: clamp(7px, .8vw, 11px);
+}
+.xbox-featured-tile {
+  position: relative;
+  border: 1px solid rgba(170, 207, 222, .22);
+  background: #16394e;
+  text-align: left;
+}
+.xbox-featured-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.xbox-featured-tile span {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  padding: 7px 8px;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0, 10, 18, .88));
+  font: 600 11px 'Manrope', sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+.xbox-featured-tile:hover span,
+.xbox-featured-tile:focus-visible span { opacity: 1; }
+.featured-browse-page { min-height: calc(100dvh - 150px); color: #edf5f8; }
+.featured-browse-heading {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 0 0 22px;
+}
+.featured-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  padding: 7px 0;
+  color: #9bc7dc;
+  background: transparent;
+  font: 500 11px 'Manrope', sans-serif;
+}
+.featured-browse-heading h1 {
+  margin: 0;
+  color: #f4f7f8;
+  font: 400 clamp(27px, 3.3vw, 43px)/1.05 'Manrope', sans-serif;
+}
+.featured-browse-heading p {
+  margin: 6px 0 0;
+  color: #83a9bd;
+  font-size: 9px;
+  letter-spacing: .13em;
+}
+.featured-browse-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.featured-browse-tile {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 1.35;
+  overflow: hidden;
+  border: 1px solid rgba(170, 207, 222, .22);
+  padding: 0;
+  color: white;
+  background: #16394e;
+  text-align: left;
+}
+.featured-browse-tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.featured-browse-tile span {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 8px;
+  color: white;
+  background: linear-gradient(transparent, rgba(0, 10, 18, .9));
+  font-size: 11px;
+}
+.featured-browse-tile:hover, .featured-browse-tile:focus-visible {
+  border: 2px solid #d8f4ff;
+  outline: 0;
+}
+@media (max-width: 900px) {
+  .xbox-home-reference { grid-template-columns: minmax(150px, 28%) minmax(0, 1fr); gap: 22px; }
+  .xbox-home-featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(125px, 24vw, 175px); }
+  .featured-browse-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .xbox-home-reference { grid-template-columns: 1fr; gap: 18px; }
+  .xbox-home-profile { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; align-items: center; }
+  .xbox-home-profile > .section-eyebrow:first-child { grid-column: 1 / -1; }
+  .xbox-home-profile .avatar-feature { grid-row: span 2; height: 170px; }
+  .xbox-home-profile .friend-activity-title { margin: 0 0 7px; }
+  .xbox-home-profile .friend-activity-empty { align-self: start; }
+  .xbox-home-featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(125px, 42vw, 190px); }
+  .featured-browse-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .featured-browse-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+}

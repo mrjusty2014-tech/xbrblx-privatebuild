@@ -287,12 +287,12 @@ function Home() {
 
       {titlePhase === 'home' && <main className={`console-shell experience-enter ${motion ? '' : 'motion-disabled'}`} data-testid="page-console-home">
       <div
-        className={`screen-frame ${tab === 'Home' ? 'home-frame' : 'classic-page-frame'}`}
-        style={tab === 'Home' ? undefined : {
+        className="screen-frame classic-page-frame"
+        style={{
           backgroundImage: `linear-gradient(180deg, rgba(4, 20, 31, .17), rgba(4, 17, 27, .24)), url("${classicAtmosphere}")`,
         }}
       >
-        <div className={`dashboard ${tab === 'Home' ? 'home-dashboard' : `classic-dashboard ${tab.toLowerCase()}-dashboard`}`}>
+        <div className={`dashboard classic-dashboard ${tab === 'Home' ? 'home-dashboard' : `${tab.toLowerCase()}-dashboard`}`}>
           {!selected && <header className="masthead">
             <button className="brand" onClick={() => navigateToTab('Home')} data-testid="button-brand-home" aria-label="Go to Home">
               <img className="classic-wordmark" src={wordmark} alt="Roblox" />

@@ -1516,3 +1516,19 @@ html, body {
     aspect-ratio:1 / 1 !important;
   }
 }
+
+
+/* Give the Home avatar/friend panel and Favorites shelf a little more width. */
+@media (min-width:851px) {
+  .home-dashboard .xbox-home-reference {
+    grid-template-columns:minmax(145px,.82fr) minmax(260px,1.55fr) minmax(240px,1.4fr) minmax(240px,1.4fr) !important;
+  }
+  .home-dashboard .xbox-home-profile .avatar-feature img {
+    width:108%;
+    max-width:none;
+    margin-left:-4%;
+  }
+  .home-dashboard .xbox-home-profile .friend-activity-empty {
+    width:100%;
+  }
+}

@@ -342,33 +342,34 @@ function Home() {
             </div>
           </section>}
 
-          {tab === 'Home' && !selected && <section className="home-layout classic-home" data-testid="section-home-dashboard">
-            <div className="home-profile">
-              <div className="section-eyebrow">BloxxxyCoola518</div>
-              <button className="avatar-feature" onClick={() => navigateToTab('Avatar')} aria-label="View avatar" data-testid="button-home-avatar"><img src={avatarRender} alt="Your classic Roblox avatar"/></button>
-              <div className="section-eyebrow friend-activity-title">Friend Activity</div>
-              <div className="friend-activity-empty">Your friends are not online</div>
+          {tab === 'Home' && !selected && <section className="home-layout classic-home home-xbox-shelves" data-testid="section-home-dashboard">
+            <div className="home-shelf home-trending-shelf">
+              <div className="section-eyebrow">Trending</div>
+              <div className="home-shelf-grid" data-testid="grid-trending">
+                {classicGameGroups[0].games.map((item, index) => {
+                  const target = games.find(game => game.id === item.gameId) ?? games[0];
+                  return <button key={`trend-${index}`} className="home-shelf-tile" onClick={() => openGame(target)} aria-label={`View ${item.title}`} data-testid={`home-trending-${index}`}><img src={item.image} alt={item.title}/></button>;
+                })}
+              </div>
+              <button className="home-shelf-more" onClick={() => navigateToTab('Games')} aria-label="Browse trending games">···</button>
             </div>
-            <div className="home-recent">
+            <div className="home-shelf home-recent-shelf">
               <div className="section-eyebrow">Recently Played</div>
-              <div className="home-recent-grid" data-testid="grid-recently-played">
-                {gamesById(recentGameIds).map((game, index) => tile(game, false, index === 0 ? 'recent-main-tile' : 'recent-small-tile'))}
+              <div className="home-shelf-grid" data-testid="grid-recently-played">
+                {gamesById(recentGameIds).map((game, index) => <button key={game.id} className="home-shelf-tile" onClick={() => openGame(game)} aria-label={`View ${game.title}`} data-testid={`home-recent-${index}`}><img src={game.cover ?? classicGameGroups[1].games[index % classicGameGroups[1].games.length].image} alt={game.title}/></button>)}
+                {classicGameGroups[1].games.slice(0,1).map((item,index) => {
+                  const target = games.find(game => game.id === item.gameId) ?? games[0];
+                  return <button key={`recent-extra-${index}`} className="home-shelf-tile" onClick={() => openGame(target)} aria-label={`View ${item.title}`}><img src={item.image} alt={item.title}/></button>;
+                })}
               </div>
+              <button className="home-shelf-more" onClick={() => navigateToTab('Games')} aria-label="Browse recently played games">···</button>
             </div>
-            <div className="home-featured">
-              <div className="section-eyebrow">Featured</div>
-              <div className="home-featured-grid" data-testid="grid-featured">
-                {classicGameGroups[1].games.map((game, index) => {
-                  const target = games.find(item => item.id === game.gameId) ?? games[0];
-                  return <button key={`home-featured-${index}`} className="featured-tile" onClick={() => openGame(target)} aria-label={`View ${game.title}`} data-testid={`home-featured-${index}`}><img src={game.image} alt={game.title}/></button>;
-                })}
+            <div className="home-shelf home-favorites-shelf">
+              <div className="section-eyebrow">My Games</div>
+              <div className="home-shelf-grid" data-testid="grid-my-games">
+                {gamesById([...favorites, ...ownedGameIds]).filter((game, index, list) => list.findIndex(item => item.id === game.id) === index).slice(0,4).map((game,index) => <button key={game.id} className="home-shelf-tile" onClick={() => openGame(game)} aria-label={`View ${game.title}`} data-testid={`home-owned-${index}`}><img src={game.cover ?? classicGameGroups[2].games[index % classicGameGroups[2].games.length].image} alt={game.title}/></button>)}
               </div>
-              <div className="home-featured-secondary">
-                {classicGameGroups[0].games.slice(1).map((game, index) => {
-                  const target = games.find(item => item.id === game.gameId) ?? games[0];
-                  return <button key={`home-secondary-${index}`} className="featured-tile" onClick={() => openGame(target)} aria-label={`View ${game.title}`}><img src={game.image} alt={game.title}/></button>;
-                })}
-              </div>
+              <button className="home-shelf-more" onClick={() => navigateToTab('Games')} aria-label="Browse my games">···</button>
             </div>
           </section>}
 

@@ -811,3 +811,75 @@ html, body {
   .avatar-item-name { font-size: 15px; }
   .avatar-swap-button { bottom: -5px; }
 }
+
+
+/* Avatar page: keep the reference composition intact at desktop sizes. */
+.avatar-workbench {
+  position: relative;
+  width: 100%;
+  min-height: 560px;
+  height: calc(100dvh - 13vw);
+  overflow: visible;
+}
+.avatar-workbench .classic-avatar-username {
+  top: 0;
+  left: .5vw;
+  z-index: 3;
+}
+.avatar-workbench .classic-avatar-render {
+  top: 1.5vw;
+  left: 3.5vw;
+  width: 32vw;
+  height: min(39vw, 68vh);
+  max-height: 68vh;
+}
+.avatar-right-panel {
+  top: .6vw;
+  left: 37.5vw;
+  width: min(55.5vw, 900px);
+}
+.avatar-shelf-title {
+  margin-bottom: 7px;
+  letter-spacing: .015em;
+}
+.avatar-card-row {
+  gap: clamp(9px, 1.1vw, 15px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.avatar-card-row::-webkit-scrollbar { display: none; }
+.avatar-item-card {
+  flex-basis: clamp(108px, 11.5vw, 156px);
+  width: clamp(108px, 11.5vw, 156px);
+  flex-shrink: 0;
+}
+.avatar-catalog-shelf { margin-top: clamp(30px, 3.4vw, 47px); }
+.avatar-swap-button {
+  right: 4.2vw;
+  bottom: 1.05vw;
+}
+.avatar-item-card:focus-visible {
+  outline: 2px solid #dff5ff;
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .avatar-workbench {
+    min-height: 740px;
+    height: auto;
+  }
+  .avatar-right-panel {
+    left: 45vw;
+    width: 51vw;
+  }
+  .avatar-card-row { overflow-x: auto; }
+}
+@media (max-width: 520px) {
+  .avatar-workbench { min-height: 760px; }
+  .avatar-right-panel {
+    top: 195px;
+    left: 0;
+    width: 100%;
+  }
+  .avatar-card-row { gap: 8px; }
+}

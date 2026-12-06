@@ -385,7 +385,6 @@ function Home() {
             <section className="home-featured xbox-featured-panel">
               <div className="xbox-featured-heading">
                 <div className="section-eyebrow">Featured</div>
-                <button type="button" className="xbox-featured-more" onClick={() => setFeaturedBrowseOpen(true)} aria-label="Browse featured games" data-testid="button-browse-featured">···</button>
               </div>
               <div className="home-featured-grid xbox-home-featured-grid" data-testid="grid-featured-home">
                 {classicGameGroups[1].games.slice(0, 4).map((game, index) => <button type="button" className="featured-tile xbox-featured-tile" key={`featured-${index}`} onClick={() => openGame(games.find(item => item.id === game.gameId) ?? games[0])} aria-label={`View ${game.title}`} data-testid={`home-featured-${index}`}>

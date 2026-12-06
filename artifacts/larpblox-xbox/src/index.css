@@ -1545,3 +1545,32 @@ html, body {
 /* Align the Featured tile grid with the Favorites and Recently Played grids. */
 .home-dashboard .xbox-featured-panel { padding-top:0 !important; }
 .home-dashboard .xbox-featured-heading { margin:0 0 .22vw !important; }
+
+
+/* Keep the Home branding and navigation at the same scale as the other dashboard pages.
+   The Home game shelves below remain their existing 2x2 grids. */
+.home-dashboard {
+  padding-left:5.2vw !important;
+  padding-right:5.2vw !important;
+}
+.home-dashboard .masthead,
+.home-dashboard .brand {
+  min-height:3.9vw;
+}
+.home-dashboard .classic-wordmark {
+  width:clamp(123px,12vw,164px);
+}
+.home-dashboard .nav-row {
+  margin:3.2vw 0 2.25vw !important;
+  gap:1.35vw;
+}
+.home-dashboard .nav-tab {
+  font-size:clamp(16px,1.95vw,26.7px);
+}
+@media (max-width:850px) {
+  .home-dashboard { padding-left:5.2vw !important; padding-right:5.2vw !important; }
+  .home-dashboard .masthead, .home-dashboard .brand { min-height:36px; }
+  .home-dashboard .classic-wordmark { width:clamp(112px,22vw,123px); }
+  .home-dashboard .nav-row { margin:20px 0 16px !important; gap:3.4vw; }
+  .home-dashboard .nav-tab { font-size:clamp(15px,4vw,18px); }
+}

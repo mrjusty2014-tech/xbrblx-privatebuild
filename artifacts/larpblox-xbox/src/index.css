@@ -1486,3 +1486,15 @@ html, body {
   letter-spacing:.17em;
 }
 .home-dashboard .xbox-column-more:hover { background:rgba(129,140,151,.92); }
+
+
+/* Slightly enlarge the Home shelves so they use more of the available screen. */
+@media (min-width:851px) {
+  .home-dashboard { padding-left:4.5vw; padding-right:4.5vw; }
+  .home-dashboard .xbox-home-reference {
+    grid-template-columns:minmax(135px,.82fr) minmax(165px,1fr) minmax(165px,1fr) minmax(190px,1.08fr) !important;
+    gap:clamp(9px,1vw,15px) !important;
+  }
+  .home-dashboard .xbox-home-game-grid,
+  .home-dashboard .xbox-home-featured-grid { gap:clamp(5px,.5vw,7px) !important; }
+}

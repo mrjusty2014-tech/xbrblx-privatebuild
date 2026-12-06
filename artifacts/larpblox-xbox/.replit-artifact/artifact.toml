@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Larpblox Xbox Revival"
+description = "A standalone revival of the classic Roblox Xbox home screen for Larpblox, with interactive tabs, game tiles, and a nostalgic console-style interface."
+version = "1.0.0"
+id = "artifacts/larpblox-xbox"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23943
+
+[services.development]
+run = "pnpm --filter @workspace/larpblox-xbox run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/larpblox-xbox", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/larpblox-xbox/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23943"
+BASE_PATH = "/"

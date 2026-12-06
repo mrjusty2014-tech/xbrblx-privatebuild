@@ -1400,3 +1400,15 @@ html, body {
 .home-dashboard .xbox-home-profile .avatar-feature img { width:82%; height:100%; max-height:205px; object-fit:contain; }
 .home-dashboard .xbox-home-game-grid, .home-dashboard .xbox-home-featured-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .home-dashboard .xbox-home-game-tile.primary, .home-dashboard .xbox-home-featured-grid .xbox-featured-tile:first-child { grid-column:1 / -1; }
+
+/* Fit the complete desktop Home dashboard into the viewport without changing tile columns. */
+@media (min-width:851px) {
+  .home-dashboard { padding-top:clamp(10px,1.05vw,16px); }
+  .home-dashboard .nav-row { margin-top:clamp(12px,1.5vw,22px); margin-bottom:clamp(12px,1.5vw,22px); }
+  .home-dashboard .xbox-home-reference { min-height:0; gap:clamp(8px,.9vw,13px) !important; }
+  .home-dashboard .xbox-home-profile .avatar-feature { height:clamp(115px,13vw,175px); }
+  .home-dashboard .xbox-home-profile .avatar-feature img { max-height:175px; }
+  .home-dashboard .xbox-home-game-grid, .home-dashboard .xbox-home-featured-grid { gap:4px; }
+  .home-dashboard .xbox-home-game-tile.primary, .home-dashboard .xbox-home-featured-grid .xbox-featured-tile:first-child { aspect-ratio:1.35; }
+  .home-dashboard .xbox-home-game-tile:not(.primary), .home-dashboard .xbox-home-featured-grid .xbox-featured-small { aspect-ratio:1.25; }
+}

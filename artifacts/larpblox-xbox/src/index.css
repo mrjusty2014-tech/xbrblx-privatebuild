@@ -1379,3 +1379,17 @@ html, body {
   .xbox-home-reference { grid-template-columns: 1fr 1fr !important; }
   .xbox-home-profile { grid-row: auto; }
 }
+
+/* Home shares the full-bleed background and dashboard canvas used by legacy tabs. */
+.home-frame { width:100%; min-height:100dvh; margin:0; border:0; box-shadow:none; background-color:#061d2a; background-size:cover; background-position:center; background-repeat:no-repeat; }
+.home-dashboard { width:100%; max-width:none; min-height:100dvh; padding:1.5vw 5.2vw 0; position:relative; }
+.home-dashboard .masthead { min-height:3.9vw; justify-content:flex-start; }
+.home-dashboard .brand { min-height:3.9vw; }
+.home-dashboard .classic-wordmark { width:clamp(123px,12vw,164px); }
+.home-dashboard .nav-row { margin:3.2vw 0 2.25vw; gap:1.35vw; border:0; }
+.home-dashboard .nav-tab { padding:0 0 .28vw; color:#347493; font-size:clamp(16px,1.95vw,26.7px); line-height:1.2; letter-spacing:0; white-space:nowrap; }
+.home-dashboard .nav-tab:hover, .home-dashboard .nav-tab.active { color:#e9eff1; }
+.home-dashboard .nav-tab.active:after { height:2px; bottom:0; background:#e1e9ea; box-shadow:none; }
+.home-dashboard .xbox-home-reference { width:100%; grid-template-columns:minmax(180px,1.12fr) minmax(135px,.88fr) minmax(135px,.88fr) minmax(180px,1fr) !important; gap:clamp(10px,1.35vw,20px) !important; }
+@media (max-width:850px) { .home-dashboard .xbox-home-reference { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:20px !important; } }
+@media (max-width:560px) { .home-dashboard .xbox-home-reference { grid-template-columns:1fr 1fr !important; } }
